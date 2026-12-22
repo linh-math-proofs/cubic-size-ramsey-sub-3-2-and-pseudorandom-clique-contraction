@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!45!black]{hyperref}
+\pagestyle{empty}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Partition universality at the optimal exponent $k-k/\Delta$\\[2pt] and size-Ramsey numbers of cubic graphs below $n^{3/2}$}\\[6pt]
+Overview of the Research Note \quad$\cdot$\quad Linh V. H. Le
+\end{center}
+
+\paragraph{Result.} Fix $k,\Delta,t\ge2$. For every $\varepsilon>0$ there are $k$-graphs on $O(n)$ vertices with $O(n^{k-k/\Delta+\varepsilon})$ edges such that every $t$-colouring has a colour class containing all $n$-vertex $k$-graphs of maximum degree at most $\Delta$. A counting argument (classical for graphs) shows that the exponent is optimal even for one colour, so
+\[
+  \min\{e(G):G\ \text{is }(n,\Delta,t)\text{-partition universal}\}=n^{\,k-k/\Delta+o(1)},\qquad \hat r_t(H)\le n^{4/3+o(1)}\ \text{ for cubic }H.
+\]
+
+\paragraph{Prior barrier.} For cubic graphs the best bound was $n^{3/2+o(1)}$ (Dragani\'c--Petrova for $t=2$; Campos--Dahia--Marciano--Mota for all $t$). For $\Delta\ge4$ the latter authors proved
+\[
+  \hat r_t(H)\le Cn^{2-2(\Delta-1)/(\Delta^2+\Delta-4)}(\log n)^3,
+\]
+whose exponent is $2-1/m_2(K_{\Delta+1}-e)$ for the densest non-regular graph $K_{\Delta+1}-e$, with $m_2$ the usual $2$-density. On $G(N,p)$ one copy of $K_4$ already forces $N^{8/5}$ edges (R\"odl--Ruci\'nski), and only regular components can be peeled off before containers.
+
+\paragraph{New mechanism.} Fix a block-size cap $s$, a density threshold $\theta>\Delta/k$ and $r_0:=(s-1)\Delta+1$. The host is the $k$-shadow of a random family $\mathcal A$ of $q$-subsets of $[N]$, with $q=R^{(k)}_t(r_0)$. Blocks of edges of $H$ are merged whenever the $\theta$-excess $(|E|-1)-\theta(|V|-k)$ of their union exceeds the sum of their own excesses; this produces connected blocks of order at most $s$, pairwise meeting in at most $k-1$ vertices. Each block is padded with fresh vertices to an $r_0$-set:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+  \draw (0,0)--(1,0.6)--(2,0)--(1,-0.6)--(0,0) (1,0.6)--(1,-0.6) (0,0)--(-1.5,0);
+  \foreach \x/\y in {0/0,1/0.6,1/-0.6,2/0,-1.5/0}{\fill (\x,\y) circle (1.6pt);}
+  \node[above left] at (-0.8,0.05) {\footnotesize other block};
+  \draw[blue!60!black,rounded corners=8pt,thick] (-0.35,-0.9) rectangle (2.35,0.9);
+  \node[blue!60!black,anchor=west] at (-0.35,1.2) {dense block $V_j$, $|V_j|\le s$};
+  \foreach \x in {3.0,3.45,3.9,4.35}{\draw[fill=white] (\x,0) circle (1.6pt);}
+  \node at (3.67,0.45) {dummies $D_j$};
+  \draw[green!40!black,rounded corners=10pt,thick,dashed] (-0.6,-1.15) rectangle (4.8,1.55);
+  \node[green!40!black] at (2.1,-1.45) {one edge $f_j=V_j\sqcup D_j$ of the $r_0$-partite $r_0$-graph $H^{(r_0)}$};
+  \node[align=left,anchor=west] at (5.2,0.2) {$m_{(r_0)}(H^{(r_0)})\le\theta^{(r_0)}:=\bigl((r_0-k)+\tfrac1\theta\bigr)^{-1}$\\[2pt] exponent $r_0-1/\theta^{(r_0)}=k-\tfrac1\theta$};
+\end{tikzpicture}
+\end{center}
+Merging stops when no family of blocks violates the padded density bound $m_{(r_0)}(H^{(r_0)})\le\theta^{(r_0)}$, so the container exponent of the lifted hypergraph is at most $r_0-1/\theta^{(r_0)}=k-1/\theta$. A connected bounded-degree piece on more than $s$ vertices has density at most $\frac\Delta k+\frac{\Delta-1}{s+1-k}$, so $\theta\downarrow\Delta/k$ as $s\to\infty$. Ramsey's theorem inside each chosen clique gives an $r_0$-set with monochromatic $k$-shadow. A bad colouring therefore yields, for each colour, an $H^{(r_0)}$-free $r_0$-graph, which lies in a container with at most $\alpha\binom N{r_0}$ edges, where $\alpha:=1/(4t\binom q{r_0})$ (Campos--Cheng containers plus a supersaturation proved with regularity). Such containers meet at most a quarter of all $q$-sets, and a union bound over fingerprints of size $O(N^{k-1/\theta}(\log N)^2)$ finishes the argument. The clique size must grow: for each fixed $q$, high-girth regular hypergraphs show that this host misses $k-k/\Delta$ by a positive amount.
+
+\paragraph{Explicit instances.} Cubic: $O_t(n^{10/7}(\log n)^2)$ edges at $s=8$; $\Delta\ge4$: the exponent improves on Campos--Dahia--Marciano--Mota by $\frac{4(\Delta-2)}{\Delta(\Delta^2+\Delta-4)}$; $3$-graphs with $\Delta=4$: $n^{9/4+o(1)}$.
+
+\paragraph{Trust boundary.} All proofs are in prose, with no computer-checked formal proof. External inputs: the R\"odl--Schacht strong hypergraph regularity lemma, the Cooley--Fountoulakis--K\"uhn--Osthus counting and extension lemmas, the Campos--Cheng container lemma (Theorems 1.1 and A.1), Ramsey's theorem, Chernoff--Hoeffding bounds, and the existence of biregular bipartite graphs of large girth.
+
+\end{document}

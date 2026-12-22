@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Partition universality at the optimal exponent k − k/Δ and size-Ramsey numbers of cubic graphs below n^(3/2)"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Fix integers k, Δ, t ≥ 2. We prove that for every ε > 0 and every n there is a k-uniform hypergraph on O(n) vertices with O(n^(k − k/Δ + ε)) edges such that in every t-colouring of its edges some colour class contains every n-vertex k-graph of maximum degree at most Δ. A counting argument shows that the exponent k − k/Δ cannot be lowered, even without colours. For cubic graphs this gives r̂_t(H) ≤ n^(4/3 + o(1)), improving the bound n^(3/2 + o(1)) of Draganić and Petrova and of Campos, Dahia, Marciano and Mota; for every Δ ≥ 4 it improves the latter authors' exponent 2 − 2(Δ−1)/(Δ^2+Δ−4) to 2 − 2/Δ + o(1). The host is the k-shadow of a random family of large cliques. We absorb every dense piece of bounded order into one edge of an auxiliary padded uniform hypergraph, so that hypergraph containers, together with Ramsey's theorem inside each clique, control all colourings at once."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/cubic-size-ramsey-sub-3-2-and-pseudorandom-clique-contraction"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.25538898"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25538898"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "size-Ramsey numbers"
+  - "partition universality"
+  - "hypergraph containers"
+  - "bounded-degree graphs"
+  - "random hypergraphs"
+  - "hypergraph regularity"
+references:
+  - type: article
+    title: "Size-Ramsey for bounded-degree graphs via containers"
+    authors:
+      - given-names: "Marcelo"
+        family-names: "Campos"
+      - given-names: "Gabriel"
+        family-names: "Dahia"
+      - given-names: "João Pedro"
+        family-names: "Marciano"
+      - given-names: "Guilherme O."
+        family-names: "Mota"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.15401"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.15401"
