@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Partition universality at the optimal exponent k − k/Δ and size-Ramsey numbers of cubic graphs below n^(3/2)"
-  description: "Fix integers k, Δ, t ≥ 2. Extending our earlier random-clique result for k ≥ 3 to all k ≥ 2, we prove that for every ε > 0 and every n there is a k-uniform hypergraph on O(n) vertices with O(n^(k − k/Δ + ε)) edges such that in every t-colouring of its edges some colour class contains every n-vertex k-graph of maximum degree at most Δ. A counting argument shows that the exponent k − k/Δ cannot be lowered, even without colours. For cubic graphs this gives r̂_t(H) ≤ n^(4/3 + o(1)), improving the bound n^(3/2 + o(1)) of Draganić and Petrova and of Campos, Dahia, Marciano and Mota; for every Δ ≥ 4 it improves the latter authors' exponent 2 − 2(Δ−1)/(Δ^2+Δ−4) to 2 − 2/Δ + o(1). The host is the k-shadow of a random family of large cliques. We absorb every dense piece of bounded order into one edge of an auxiliary padded uniform hypergraph, so that hypergraph containers, together with Ramsey's theorem inside each clique, control all colourings at once."
+  description: "Under four hypergraph hypotheses, stated in Lean as explicit assumptions (the Rödl–Schacht regularity and counting lemmas, the Cooley–Fountoulakis–Kühn–Osthus extension lemma, and the Kohayakawa–Rödl–Skokan dense counting and extension lemmas), the checked Lean theorem gives a polynomial saving below exponent 3/2 for size-Ramsey numbers of graphs of maximum degree at most three: for every t ≥ 2 there are c > 0 and n₀ such that for each graph H with n ≥ n₀ vertices and maximum degree at most three, some host graph G with at most n^(3/2 − c) edges has a monochromatic copy of H in every t-colouring of its edges. The host G may depend on the target graph H. The Challenge asserts only that a positive saving c exists; the Solution uses c = 1/44 as its witness, building for each such H a host with O_t(n^(16/11)(log n)^2) edges. The accompanying manuscript proves more, in prose only (not formalized in Lean). Extending the random-clique result of the companion note for k ≥ 3 to all k ≥ 2, it proves an optimal partition-universality theorem: for fixed k, Δ, t ≥ 2, every ε > 0 and every n there is a k-uniform hypergraph on O(n) vertices with O(n^(k − k/Δ + ε)) edges such that in every t-colouring of its edges some colour class contains every n-vertex k-graph of maximum degree at most Δ, and a counting argument shows that the exponent k − k/Δ cannot be lowered. For cubic graphs the manuscript obtains the exponent 4/3, r̂_t(H) ≤ n^(4/3 + o(1)), improving the bound n^(3/2 + o(1)) of Draganić and Petrova and of Campos, Dahia, Marciano and Mota; for every Δ ≥ 4 it improves the latter authors' exponent 2 − 2(Δ−1)/(Δ^2+Δ−4) to 2 − 2/Δ + o(1). The host is the k-shadow of a random family of large cliques: every dense piece of bounded order is absorbed into one edge of an auxiliary padded uniform hypergraph, so that hypergraph containers, together with Ramsey's theorem inside each clique, control all colourings at once."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -34,13 +34,86 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2612.15401"
     relationship: "background"
-    note: "Campos, Dahia, Marciano, and Mota (arXiv:2612.15401, Theorem 1.1) proved r̂_t(H) ≤ C n^{2 − 2(Δ−1)/(Δ^2+Δ−4)} (log n)^3 for n-vertex graphs with maximum degree Δ ≥ 3 and all t ≥ 2, which is n^{3/2} up to logarithms for cubic graphs, matching Draganić and Petrova (J. Lond. Math. Soc. 2025) for t = 2. The k-uniform analogue r̂^(k)_t(H) ≤ n^{k − k/Δ + o(1)} for k ≥ 3 is from our companion note (Hexagon 2612.06284, doi:10.5281/zenodo.25516210, Theorem 1.5). This note adds the graph case k = 2: r̂_t(H) ≤ n^{2 − 2/Δ + o(1)} for all Δ ≥ 3 and t ≥ 2 (n^{4/3 + o(1)} for cubic graphs), with optimal partition-universality exponent."
+    note: "Campos, Dahia, Marciano, and Mota (arXiv:2612.15401, Theorem 1.1) proved r̂_t(H) ≤ C n^{2 − 2(Δ−1)/(Δ^2+Δ−4)} (log n)^3 for n-vertex graphs with maximum degree Δ ≥ 3 and all t ≥ 2, which is n^{3/2} up to logarithms for cubic graphs, matching Draganić and Petrova (J. Lond. Math. Soc. 2025) for t = 2. This is the benchmark the results here are compared against. The accompanying manuscript proves, in prose only, the graph case k = 2 of the optimal partition-universality theorem, r̂_t(H) ≤ n^{2 − 2/Δ + o(1)} for all Δ ≥ 3 and t ≥ 2 (n^{4/3 + o(1)} for cubic graphs); the checked Lean theorem is the weaker conditional cubic statement that some saving c > 0 below exponent 3/2 exists, with Solution witness c = 1/44."
+    license: "unknown"
+  - title: "Size-Ramsey numbers of graphs with maximum degree three"
+    authors:
+      - "Nemanja Draganić"
+      - "Kalina Petrova"
+    id: "doi:10.1112/jlms.70116"
+    type: "article"
+    location: "Theorem 1.1 and Concluding Remarks (Section 7); J. Lond. Math. Soc. (2) 111 (2025), e70116; arXiv:2207.05048"
+    relationship: "background"
+    note: "Motivating problem. Theorem 1.1 proves r̂(H) ≤ n^{3/2+o(1)} for every n-vertex graph H with maximum degree at most three, and the Concluding Remarks ask whether a general upper bound o(n^{3/2}) holds. The Challenge statement SubThreeHalves formalizes the t-colour polynomial-saving form of this question."
+    license: "unknown"
+  - title: "Linear-sized containers, partition universality, and size-Ramsey numbers of bounded-degree uniform hypergraphs"
+    authors:
+      - "Linh V. H. Le"
+    id: "doi:10.5281/zenodo.25516210"
+    type: "preprint"
+    location: "Theorem 1.1, Proposition 2.1, Theorem 2.2, Lemma 3.1 and Theorem 1.5(a); Hexagon 2612.06284"
+    relationship: "adapts"
+    author_endorsement: "participated"
+    note: "Companion paper by the same author. It supplies the container theorem (Theorem 1.1, with its avoiding-supersaturation Proposition 2.1 and Theorem 2.2 and cover-weight Lemma 3.1) and the random-clique colouring argument (Theorem 1.5(a), for k ≥ 3) that the manuscript adapts to k = 2. The Lean development proves this container theorem and adapts the colouring argument for the cubic case; it uses the four hypotheses below in place of the regularity, counting and extension lemmas cited there."
+    license: "CC-BY-4.0"
+  - title: "Containers meets Park–Pham"
+    authors:
+      - "Marcelo Campos"
+      - "Xinbu Cheng"
+    id: "arxiv:2612.07914"
+    type: "preprint"
+    location: "Theorem 1.1"
+    relationship: "adapts"
+    note: "Supplies the Campos–Cheng container lemma used inside the container theorem. It is proved in Lean (CubicSize.camposCheng) in the form needed here, not assumed."
+    license: "unknown"
+  - title: "Regular partitions of hypergraphs: regularity lemmas"
+    authors:
+      - "Vojtěch Rödl"
+      - "Mathias Schacht"
+    id: "doi:10.1017/S0963548307008553"
+    type: "article"
+    location: "Theorem 17; Combin. Probab. Comput. 16 (2007), 833–885"
+    relationship: "other"
+    note: "Supplies formal hypothesis 1, RodlSchachtRegularity (strong hypergraph regularity lemma, as restated in Cooley–Fountoulakis–Kühn–Osthus 2009, Section 6). It is an explicit Prop hypothesis of CubicSize.main_target and is not proved in Lean; it contributes to the proof through the supersaturation step of the container theorem."
+    license: "unknown"
+  - title: "Regular partitions of hypergraphs: counting lemmas"
+    authors:
+      - "Vojtěch Rödl"
+      - "Mathias Schacht"
+    id: "doi:10.1017/S0963548307008565"
+    type: "article"
+    location: "Theorem 9; Combin. Probab. Comput. 16 (2007), 887–901"
+    relationship: "other"
+    note: "Supplies formal hypothesis 2, RodlSchachtCounting (counting lemma for regular complexes, as restated in Cooley–Fountoulakis–Kühn–Osthus 2009, Section 4). It is an explicit Prop hypothesis of CubicSize.main_target and is not proved in Lean."
+    license: "unknown"
+  - title: "Embeddings and Ramsey numbers of sparse k-uniform hypergraphs"
+    authors:
+      - "Oliver Cooley"
+      - "Nikolaos Fountoulakis"
+      - "Daniela Kühn"
+      - "Deryk Osthus"
+    id: "doi:10.1007/s00493-009-2356-y"
+    type: "article"
+    location: "Section 4 (extension lemma); Combinatorica 29 (2009), 263–297"
+    relationship: "other"
+    note: "Supplies formal hypothesis 3, CFKOExtension (extension lemma). It is an explicit Prop hypothesis of CubicSize.main_target and is not proved in Lean."
+    license: "unknown"
+  - title: "Hypergraphs, quasi-randomness, and conditions for regularity"
+    authors:
+      - "Yoshiharu Kohayakawa"
+      - "Vojtěch Rödl"
+      - "Jozef Skokan"
+    id: "doi:10.1006/jcta.2001.3217"
+    type: "article"
+    location: "Theorem 6.5; J. Combin. Theory Ser. A 97 (2002), 307–352"
+    relationship: "other"
+    note: "Supplies formal hypothesis 4, KRSDenseCountingExtension (dense counting and dense extension lemmas, in the forms of Cooley–Fountoulakis–Kühn–Osthus 2009, Section 4). It is an explicit Prop hypothesis of CubicSize.main_target and is not proved in Lean."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Lean proves, conditional on four cited theorems stated as explicit hypotheses (RodlSchachtRegularity, RodlSchachtCounting, CFKOExtension, KRSDenseCountingExtension), the cubic case of Corollary 1.2(a): for every t ≥ 2 there is n₀ such that every n-vertex graph H with Δ(H) ≤ 3 and n ≥ n₀ satisfies r̂_t(H) ≤ n^{3/2−1/44}. The proof follows the note at (k, Δ, s, θ) = (2, 3, 6, 11/6), r₀ = 16: the lift (Lemma 2.1), the imported container theorem (Theorem 3.1 = [Le2026Hypergraph, Theorem 1.1], with its supporting Proposition 2.1, Theorem 2.2 and Lemma 3.1 there, including the Campos–Cheng container lemma, all proved in Lean), and the clique-percolation argument (Section 4, proof of Theorem 1.3) give a host with at most K_t n^{16/11}(log n)^2 edges, and 16/11 < 65/44. Theorem 1.3 for general (k, Δ, s, θ), Theorem 1.1 (optimal exponent k − k/Δ), Corollary 1.2(b), Remark 5.1, Proposition 5.2 and Proposition 6.1 are not formalized."
+  scope: "CubicSize.main_target proves, conditional on four cited theorems stated as explicit Prop hypotheses (RodlSchachtRegularity, RodlSchachtCounting, CFKOExtension, KRSDenseCountingExtension), the statement `if answer then SubThreeHalves else ¬ SubThreeHalves` with answer = true. SubThreeHalves, fixed in Challenge.lean, says: for every t ≥ 2 there exist a saving c > 0 and n₀ such that every n-vertex graph H with Δ(H) ≤ 3 and n ≥ n₀ satisfies r̂_t(H) ≤ n^{3/2−c}, i.e. some graph G, which may depend on H, has at most n^{3/2−c} edges and G → (H)_t. The Challenge quantifies existentially over the saving c; the Solution uses c = 1/44 as its witness, which is the bound r̂_t(H) ≤ n^{3/2−1/44} of Corollary 1.2(a) of the manuscript. The proof follows the manuscript at (k, Δ, s, θ) = (2, 3, 6, 11/6), r₀ = 16: the lift (Lemma 2.1), the imported container theorem (Theorem 3.1 = [Le2026Hypergraph, Theorem 1.1], with its supporting Proposition 2.1, Theorem 2.2 and Lemma 3.1 there, including the Campos–Cheng container lemma, all proved in Lean), and the clique-percolation argument (Section 4, proof of Theorem 1.3) give for each H a host with at most K_t n^{16/11}(log n)^2 edges, and 16/11 < 65/44. The manuscript's Theorem 1.3 for general (k, Δ, s, θ), Theorem 1.1 (optimal partition-universality exponent k − k/Δ), the cubic exponent 4/3 of Corollary 1.2(a), Corollary 1.2(b), Remark 5.1, Proposition 5.2 and Proposition 6.1 are not formalized."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -66,7 +139,7 @@ automation:
   notes: "AI-assisted mathematical proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
 
 fidelity:
-  divergences: "The Lean statement is specialized to graphs (k = 2), Δ = 3, s = 6, θ = 11/6 and proves the size-Ramsey arrow G → (H)_t for each fixed H rather than (n, 3, t)-partition universality for the whole family, so the union over all subcubic H and the maximum-degree bound of Theorem 1.3(b) are not formalized. The Lean lift uses a cubic-specific minimal-block-count partition instead of the general connected-block merging, and the container fingerprint bound uses (log N)^2 in place of L(N, H). The four external regularity, counting and extension lemmas are explicit Prop hypotheses of CubicSize.main_target, not proved."
+  divergences: "The Challenge statement SubThreeHalves quantifies existentially over the saving: it asserts that some c > 0 works for each t ≥ 2, whereas Corollary 1.2(a) of the manuscript states the explicit exponents 4/3 + o(1) and 3/2 − 1/44; the Solution proves the existential statement with witness c = 1/44. The Lean statement is specialized to graphs (k = 2), Δ = 3, s = 6, θ = 11/6 and proves the size-Ramsey arrow G → (H)_t for each fixed H, with a host G that may depend on H, rather than (n, 3, t)-partition universality for the whole family, so the union over all subcubic H and the maximum-degree bound of Theorem 1.3(b) are not formalized. The Lean lift uses a cubic-specific minimal-block-count partition instead of the general connected-block merging, and the container fingerprint bound uses (log N)^2 in place of L(N, H). The four external regularity, counting and extension lemmas are explicit Prop hypotheses of CubicSize.main_target, not proved."
 
 review:
   status: "self-assessed"
