@@ -3,6 +3,7 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/cubic-size-ramsey-sub-3-2-and-pseudorandom-clique-contraction>
 - **Source problem:** arXiv:2612.15401
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25538898>
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -106,6 +107,9 @@ Blow-ups fail as well. Let $G_0$ be a sparse $k$-graph on $N/q$ vertices admitti
 
 \medskip
 We use two external inputs besides Ramsey's theorem and Chernoff and Hoeffding bounds: the strong hypergraph regularity lemma of R\"odl and Schacht~\cite[Theorem~17]{RS2007} together with the counting and extension lemmas for regular complexes of Cooley, Fountoulakis, K\"uhn and Osthus~\cite[Section~4]{CFKO2009}, and the container lemma of Campos and Cheng~\cite[Theorems~1.1 and~A.1]{CC2026}.
+
+**Companion paper and shared material..** 
+This note builds on and shares core machinery with our companion paper~\cite{Le2026Hypergraph}, which develops $k$-density containers and partition universality for $k \ge 3$ in $G^{(k)}(N,p)$ and computes extremal $k$-densities. Specifically, the following components are shared with or adapted from~\cite{Le2026Hypergraph}: the dense-block lift (Lemma~(lem:lift)), the avoiding-embedding and supersaturation theorem (Proposition~(prop:embed) and Theorem~(thm:supersat)), the Campos--Cheng weight-to-count container lemma and container theorem (Lemma~(lem:cover) and Theorem~(thm:containers)), the random $q$-clique percolation proof (Theorem~(thm:main)), and the counting lower bound (Proposition~(prop:lower)). What is new in this note is the extension covering the graph case $k = 2$ (yielding $\hat r_t(H) \le n^{4/3+o(1)}$ for cubic graphs and $\hat r_t(H) \le n^{2-2/\Delta+o(1)}$ for all $\Delta \ge 4$, Corollary~(cor:cubic)), the explicit maximum-degree bound in Theorem~(thm:main)(main:b), the non-regular density comparison (Remark~(rem:nr)), and the proof that a fixed clique size $q$ cannot reach the optimal exponent $k - k/\Delta$ (Proposition~(prop:fixedq), Section~(sec:fixedq)). For a complementary $1$-density spanning universality result in random graphs, see~\cite{Le2026OneDensity}.
 
 ## The lift
 
@@ -480,6 +484,10 @@ The language models Gemini 4 Carbon, Gemini 4 Neon, and Claude Opus 5.5 did the 
 - **[FLSUW1995]** Z.~F\"uredi, F.~Lazebnik, \'A.~Seress, V.~A.~Ustimenko, and A.~J.~Woldar, *Graphs of prescribed girth and bi-degree*, J. Combin. Theory Ser. B **64** (1995), 228--239.
 
 - **[KRSS2011]** Y.~Kohayakawa, V.~R\"odl, M.~Schacht, and E.~Szemer\'edi, *Sparse partition universal graphs for graphs of bounded degree*, Adv. Math. **226** (2011), 5041--5065.
+
+- **[Le2026OneDensity]** L.~V.~H.~Le, *A $\delta$-free cover-probability inequality and spanning $1$-density universality in random graphs*, preprint (2026), Hexagon~2612.04122, [doi:10.5281/zenodo.25362255](https://doi.org/10.5281/zenodo.25362255).
+
+- **[Le2026Hypergraph]** L.~V.~H.~Le, *Linear-sized containers, partition universality, and size-Ramsey numbers of bounded-degree uniform hypergraphs*, preprint (2026), Hexagon~2612.06284, [doi:10.5281/zenodo.25516210](https://doi.org/10.5281/zenodo.25516210).
 
 - **[RR1995]** V.~R\"odl and A.~Ruci\'nski, *Threshold functions for Ramsey properties*, J. Amer. Math. Soc. **8** (1995), 917--942.
 

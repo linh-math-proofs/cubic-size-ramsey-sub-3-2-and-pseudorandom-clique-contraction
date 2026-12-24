@@ -147,6 +147,9 @@ Blow-ups fail as well. Let $G_0$ be a sparse $k$-graph on $N/q$ vertices admitti
 \medskip
 We use two external inputs besides Ramsey's theorem and Chernoff and Hoeffding bounds: the strong hypergraph regularity lemma of R\"odl and Schacht~\cite[Theorem~17]{RS2007} together with the counting and extension lemmas for regular complexes of Cooley, Fountoulakis, K\"uhn and Osthus~\cite[Section~4]{CFKO2009}, and the container lemma of Campos and Cheng~\cite[Theorems~1.1 and~A.1]{CC2026}.
 
+\paragraph{Companion paper and shared material.}
+This note builds on and shares core machinery with our companion paper~\cite{Le2026Hypergraph}, which develops $k$-density containers and partition universality for $k \ge 3$ in $G^{(k)}(N,p)$ and computes extremal $k$-densities. Specifically, the following components are shared with or adapted from~\cite{Le2026Hypergraph}: the dense-block lift (Lemma~\ref{lem:lift}), the avoiding-embedding and supersaturation theorem (Proposition~\ref{prop:embed} and Theorem~\ref{thm:supersat}), the Campos--Cheng weight-to-count container lemma and container theorem (Lemma~\ref{lem:cover} and Theorem~\ref{thm:containers}), the random $q$-clique percolation proof (Theorem~\ref{thm:main}), and the counting lower bound (Proposition~\ref{prop:lower}). What is new in this note is the extension covering the graph case $k = 2$ (yielding $\hat r_t(H) \le n^{4/3+o(1)}$ for cubic graphs and $\hat r_t(H) \le n^{2-2/\Delta+o(1)}$ for all $\Delta \ge 4$, Corollary~\ref{cor:cubic}), the explicit maximum-degree bound in Theorem~\ref{thm:main}\ref{main:b}, the non-regular density comparison (Remark~\ref{rem:nr}), and the proof that a fixed clique size $q$ cannot reach the optimal exponent $k - k/\Delta$ (Proposition~\ref{prop:fixedq}, Section~\ref{sec:fixedq}). For a complementary $1$-density spanning universality result in random graphs, see~\cite{Le2026OneDensity}.
+
 \section{The lift}\label{sec:lift}
 
 For an $r$-graph $\cM$ on $[N]$, write $\partial_k\cM:=([N],\bigcup_{W\in E(\cM)}\binom Wk)$ for its $k$-shadow. For an $r$-graph $F$, the blow-up $F[n]$ has vertex set $V(F)\times[n]$ and an edge $\{(u_1,a_1),\dots,(u_r,a_r)\}$ for each $\{u_1,\dots,u_r\}\in E(F)$ and $a_1,\dots,a_r\in[n]$. Thus $H\subseteq K^{(r)}_r[n]$ means that $H$ is $r$-partite with parts of size at most $n$.
@@ -540,6 +543,12 @@ Z.~F\"uredi, F.~Lazebnik, \'A.~Seress, V.~A.~Ustimenko, and A.~J.~Woldar, \emph{
 
 \bibitem{KRSS2011}
 Y.~Kohayakawa, V.~R\"odl, M.~Schacht, and E.~Szemer\'edi, \emph{Sparse partition universal graphs for graphs of bounded degree}, Adv. Math. \textbf{226} (2011), 5041--5065.
+
+\bibitem{Le2026OneDensity}
+L.~V.~H.~Le, \emph{A $\delta$-free cover-probability inequality and spanning $1$-density universality in random graphs}, preprint (2026), Hexagon~2612.04122, \href{https://doi.org/10.5281/zenodo.25362255}{doi:10.5281/zenodo.25362255}.
+
+\bibitem{Le2026Hypergraph}
+L.~V.~H.~Le, \emph{Linear-sized containers, partition universality, and size-Ramsey numbers of bounded-degree uniform hypergraphs}, preprint (2026), Hexagon~2612.06284, \href{https://doi.org/10.5281/zenodo.25516210}{doi:10.5281/zenodo.25516210}.
 
 \bibitem{RR1995}
 V.~R\"odl and A.~Ruci\'nski, \emph{Threshold functions for Ramsey properties}, J. Amer. Math. Soc. \textbf{8} (1995), 917--942.
