@@ -1,0 +1,241 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["BinomialWeight", "CamposCheng", "CaseCCount", "CaseCDefs", "CaseCFiberA", "CaseCFiberB", "CaseCFiberLower", "CaseCMass", "CaseCPairs", "CaseCShell", "CaseCShellEdges", "CaseCUseful", "CoverWeight", "Embed", "EmbedBad", "EmbedBadAux", "EmbedCaseA", "EmbedCaseB", "EmbedCaseBAux", "EmbedCaseBProof", "EmbedCaseC", "EmbedCaseCAux", "EmbedDefs", "Exponent", "HCContainerBasic", "HCConvex", "HCCover", "HCFragment", "HCHypergraphBasic", "HCImage", "HCInterpolatingAlgorithm", "HCRandomSet", "HCSetBernoulli", "HCSetBernoulliEntropy", "HCSetBernoulliHarris", "HCSprinkleCover", "HCSprinkleIterate", "HCSprinkleRound", "HCSprinkleRounds", "HCSprinkleSingletonEdges", "HCSprinkleSwitch", "HCWeight", "Lift", "MultiScale", "PercCount", "PercParams", "Percolation", "Prelims", "Ramsey", "RegComplex", "RegPolyad", "Regularize", "Slice", "Spec", "Supersat", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "BinomialWeight"
+roots = ["BinomialWeight"]
+
+[[lean_lib]]
+name = "CamposCheng"
+roots = ["CamposCheng"]
+
+[[lean_lib]]
+name = "CaseCCount"
+roots = ["CaseCCount"]
+
+[[lean_lib]]
+name = "CaseCDefs"
+roots = ["CaseCDefs"]
+
+[[lean_lib]]
+name = "CaseCFiberA"
+roots = ["CaseCFiberA"]
+
+[[lean_lib]]
+name = "CaseCFiberB"
+roots = ["CaseCFiberB"]
+
+[[lean_lib]]
+name = "CaseCFiberLower"
+roots = ["CaseCFiberLower"]
+
+[[lean_lib]]
+name = "CaseCMass"
+roots = ["CaseCMass"]
+
+[[lean_lib]]
+name = "CaseCPairs"
+roots = ["CaseCPairs"]
+
+[[lean_lib]]
+name = "CaseCShell"
+roots = ["CaseCShell"]
+
+[[lean_lib]]
+name = "CaseCShellEdges"
+roots = ["CaseCShellEdges"]
+
+[[lean_lib]]
+name = "CaseCUseful"
+roots = ["CaseCUseful"]
+
+[[lean_lib]]
+name = "CoverWeight"
+roots = ["CoverWeight"]
+
+[[lean_lib]]
+name = "Embed"
+roots = ["Embed"]
+
+[[lean_lib]]
+name = "EmbedBad"
+roots = ["EmbedBad"]
+
+[[lean_lib]]
+name = "EmbedBadAux"
+roots = ["EmbedBadAux"]
+
+[[lean_lib]]
+name = "EmbedCaseA"
+roots = ["EmbedCaseA"]
+
+[[lean_lib]]
+name = "EmbedCaseB"
+roots = ["EmbedCaseB"]
+
+[[lean_lib]]
+name = "EmbedCaseBAux"
+roots = ["EmbedCaseBAux"]
+
+[[lean_lib]]
+name = "EmbedCaseBProof"
+roots = ["EmbedCaseBProof"]
+
+[[lean_lib]]
+name = "EmbedCaseC"
+roots = ["EmbedCaseC"]
+
+[[lean_lib]]
+name = "EmbedCaseCAux"
+roots = ["EmbedCaseCAux"]
+
+[[lean_lib]]
+name = "EmbedDefs"
+roots = ["EmbedDefs"]
+
+[[lean_lib]]
+name = "Exponent"
+roots = ["Exponent"]
+
+[[lean_lib]]
+name = "HCContainerBasic"
+roots = ["HCContainerBasic"]
+
+[[lean_lib]]
+name = "HCConvex"
+roots = ["HCConvex"]
+
+[[lean_lib]]
+name = "HCCover"
+roots = ["HCCover"]
+
+[[lean_lib]]
+name = "HCFragment"
+roots = ["HCFragment"]
+
+[[lean_lib]]
+name = "HCHypergraphBasic"
+roots = ["HCHypergraphBasic"]
+
+[[lean_lib]]
+name = "HCImage"
+roots = ["HCImage"]
+
+[[lean_lib]]
+name = "HCInterpolatingAlgorithm"
+roots = ["HCInterpolatingAlgorithm"]
+
+[[lean_lib]]
+name = "HCRandomSet"
+roots = ["HCRandomSet"]
+
+[[lean_lib]]
+name = "HCSetBernoulli"
+roots = ["HCSetBernoulli"]
+
+[[lean_lib]]
+name = "HCSetBernoulliEntropy"
+roots = ["HCSetBernoulliEntropy"]
+
+[[lean_lib]]
+name = "HCSetBernoulliHarris"
+roots = ["HCSetBernoulliHarris"]
+
+[[lean_lib]]
+name = "HCSprinkleCover"
+roots = ["HCSprinkleCover"]
+
+[[lean_lib]]
+name = "HCSprinkleIterate"
+roots = ["HCSprinkleIterate"]
+
+[[lean_lib]]
+name = "HCSprinkleRound"
+roots = ["HCSprinkleRound"]
+
+[[lean_lib]]
+name = "HCSprinkleRounds"
+roots = ["HCSprinkleRounds"]
+
+[[lean_lib]]
+name = "HCSprinkleSingletonEdges"
+roots = ["HCSprinkleSingletonEdges"]
+
+[[lean_lib]]
+name = "HCSprinkleSwitch"
+roots = ["HCSprinkleSwitch"]
+
+[[lean_lib]]
+name = "HCWeight"
+roots = ["HCWeight"]
+
+[[lean_lib]]
+name = "Lift"
+roots = ["Lift"]
+
+[[lean_lib]]
+name = "MultiScale"
+roots = ["MultiScale"]
+
+[[lean_lib]]
+name = "PercCount"
+roots = ["PercCount"]
+
+[[lean_lib]]
+name = "PercParams"
+roots = ["PercParams"]
+
+[[lean_lib]]
+name = "Percolation"
+roots = ["Percolation"]
+
+[[lean_lib]]
+name = "Prelims"
+roots = ["Prelims"]
+
+[[lean_lib]]
+name = "Ramsey"
+roots = ["Ramsey"]
+
+[[lean_lib]]
+name = "RegComplex"
+roots = ["RegComplex"]
+
+[[lean_lib]]
+name = "RegPolyad"
+roots = ["RegPolyad"]
+
+[[lean_lib]]
+name = "Regularize"
+roots = ["Regularize"]
+
+[[lean_lib]]
+name = "Slice"
+roots = ["Slice"]
+
+[[lean_lib]]
+name = "Spec"
+roots = ["Spec"]
+
+[[lean_lib]]
+name = "Supersat"
+roots = ["Supersat"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Partition universality at the optimal exponent k − k/Δ and size-Ramsey numbers of cubic graphs below n^(3/2)"
+  description: "Fix integers k, Δ, t ≥ 2. Extending our earlier random-clique result for k ≥ 3 to all k ≥ 2, we prove that for every ε > 0 and every n there is a k-uniform hypergraph on O(n) vertices with O(n^(k − k/Δ + ε)) edges such that in every t-colouring of its edges some colour class contains every n-vertex k-graph of maximum degree at most Δ. A counting argument shows that the exponent k − k/Δ cannot be lowered, even without colours. For cubic graphs this gives r̂_t(H) ≤ n^(4/3 + o(1)), improving the bound n^(3/2 + o(1)) of Draganić and Petrova and of Campos, Dahia, Marciano and Mota; for every Δ ≥ 4 it improves the latter authors' exponent 2 − 2(Δ−1)/(Δ^2+Δ−4) to 2 − 2/Δ + o(1). The host is the k-shadow of a random family of large cliques. We absorb every dense piece of bounded order into one edge of an auxiliary padded uniform hypergraph, so that hypergraph containers, together with Ramsey's theorem inside each clique, control all colourings at once."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C55", "05D10", "05C80", "05C65"]
+
+sources:
+  - title: "Partition universality at the optimal exponent k − k/Δ and size-Ramsey numbers of cubic graphs below n^(3/2)"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/cubic-size-ramsey-sub-3-2-and-pseudorandom-clique-contraction"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/cubic-size-ramsey-sub-3-2-and-pseudorandom-clique-contraction/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Size-Ramsey for bounded-degree graphs via containers"
+    authors:
+      - "Marcelo Campos"
+      - "Gabriel Dahia"
+      - "João Pedro Marciano"
+      - "Guilherme O. Mota"
+    id: "arxiv:2612.15401"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.15401"
+    relationship: "background"
+    note: "Campos, Dahia, Marciano, and Mota (arXiv:2612.15401, Theorem 1.1) proved r̂_t(H) ≤ C n^{2 − 2(Δ−1)/(Δ^2+Δ−4)} (log n)^3 for n-vertex graphs with maximum degree Δ ≥ 3 and all t ≥ 2, which is n^{3/2} up to logarithms for cubic graphs, matching Draganić and Petrova (J. Lond. Math. Soc. 2025) for t = 2. The k-uniform analogue r̂^(k)_t(H) ≤ n^{k − k/Δ + o(1)} for k ≥ 3 is from our companion note (Hexagon 2612.06284, doi:10.5281/zenodo.25516210, Theorem 1.5). This note adds the graph case k = 2: r̂_t(H) ≤ n^{2 − 2/Δ + o(1)} for all Δ ≥ 3 and t ≥ 2 (n^{4/3 + o(1)} for cubic graphs), with optimal partition-universality exponent."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Lean proves, conditional on four cited theorems stated as explicit hypotheses (RodlSchachtRegularity, RodlSchachtCounting, CFKOExtension, KRSDenseCountingExtension), the cubic case of Corollary 1.2(a): for every t ≥ 2 there is n₀ such that every n-vertex graph H with Δ(H) ≤ 3 and n ≥ n₀ satisfies r̂_t(H) ≤ n^{3/2−1/44}. The proof follows the note at (k, Δ, s, θ) = (2, 3, 6, 11/6), r₀ = 16: the lift (Lemma 2.1), the imported container theorem (Theorem 3.1 = [Le2026Hypergraph, Theorem 1.1], with its supporting Proposition 2.1, Theorem 2.2 and Lemma 3.1 there, including the Campos–Cheng container lemma, all proved in Lean), and the clique-percolation argument (Section 4, proof of Theorem 1.3) give a host with at most K_t n^{16/11}(log n)^2 edges, and 16/11 < 65/44. Theorem 1.3 for general (k, Δ, s, θ), Theorem 1.1 (optimal exponent k − k/Δ), Corollary 1.2(b), Remark 5.1, Proposition 5.2 and Proposition 6.1 are not formalized."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Carbon"
+        - "Gemini 4 Neon"
+        - "Claude Opus 5.5"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "AI-assisted mathematical proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+
+fidelity:
+  divergences: "The Lean statement is specialized to graphs (k = 2), Δ = 3, s = 6, θ = 11/6 and proves the size-Ramsey arrow G → (H)_t for each fixed H rather than (n, 3, t)-partition universality for the whole family, so the union over all subcubic H and the maximum-degree bound of Theorem 1.3(b) are not formalized. The Lean lift uses a cubic-specific minimal-block-count partition instead of the general connected-block merging, and the container fingerprint bound uses (log N)^2 in place of L(N, H). The four external regularity, counting and extension lemmas are explicit Prop hypotheses of CubicSize.main_target, not proved."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "CubicSize"
+  statements:
+    - source: "Partition universality at the optimal exponent k − k/Δ and size-Ramsey numbers of cubic graphs below n^(3/2)"
+      lean: "CubicSize.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
